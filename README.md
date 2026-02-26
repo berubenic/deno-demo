@@ -15,3 +15,8 @@ deno task dev
 ```
 
 This will watch the project directory and restart as necessary.
+
+### WebStorm Formatting
+
+Setup file watcher in WebStorm settings. Make it execute `deno fmt $FileName$`
+on `.ts` and `.tsx` files.

@@ -1,27 +1,27 @@
-import {Signal, useSignal, useSignalEffect} from '@preact/signals'
-import {Button} from '../components/Button.tsx'
-import {useEffect} from 'preact/hooks'
+import { Signal, useSignal, useSignalEffect } from '@preact/signals'
+import { Button } from '../components/Button.tsx'
+import { useEffect } from 'preact/hooks'
 
 interface CounterProps {
 	count: Signal<number>
 }
 
 export default function Counter(props: CounterProps) {
-	const result = useSignal('')  // Store fetch result
+	const result = useSignal('') // Store fetch result
 
 	useEffect(() => {
 		fetch('http://localhost:5173/api/test')
-			.then(res => res.text())
-			.then(data => result.value = data)
-			.catch(err => console.error(err))
+			.then((res) => res.text())
+			.then((data) => result.value = data)
+			.catch((err) => console.error(err))
 	}, [])
 
 	useSignalEffect(() => {
-		if (props.count.value > 5) {  // Triggers only on count.value change
+		if (props.count.value > 5) { // Triggers only on count.value change
 			fetch('http://localhost:5173/api/test')
-				.then(res => res.text())
-				.then(data => result.value = data)
-				.catch(err => console.error(err))
+				.then((res) => res.text())
+				.then((data) => result.value = data)
+				.catch((err) => console.error(err))
 		}
 	})
 

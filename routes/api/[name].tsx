@@ -1,7 +1,7 @@
-import {define} from '../../utils.ts'
-import {db} from '../../db/client.ts'
-import {usersTable} from '../../db/schema.ts'
-import {eq} from 'drizzle-orm'
+import { define } from '../../utils.ts'
+import { db } from '../../db/client.ts'
+import { usersTable } from '../../db/schema.ts'
+import { eq } from 'drizzle-orm'
 
 export const handler = define.handlers({
 	async GET(_ctx) {
@@ -33,7 +33,7 @@ export const handler = define.handlers({
 			.where(eq(usersTable.email, user.email))
 		console.log('User info updated!')
 
-		await db.delete(usersTable).where(eq(usersTable.email, user.email))
+		//await db.delete(usersTable).where(eq(usersTable.email, user.email))
 		console.log('User deleted!')
 		return new Response(
 			`Done!`,
